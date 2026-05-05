@@ -9,3 +9,7 @@ Route::get('/', function () {
 Route::get('components', function () {
     return view('components/app');
 });
+
+include "_/user.php";
+
+
