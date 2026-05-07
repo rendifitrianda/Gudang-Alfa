@@ -47,6 +47,7 @@
 
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="{{ asset('admin/dist/css/adminlte.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <!--end::Required Plugin(AdminLTE)-->
 </head>
 <!--end::Head-->
@@ -55,7 +56,7 @@
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
-       <x-frontend.navbar />
+        <x-frontend.navbar />
         <!--begin::Sidebar-->
         <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
             <!--begin::Sidebar Brand-->
@@ -72,61 +73,21 @@
                 </a>
                 <!--end::Brand Link-->
             </div>
-           <x-frontend.sidebar />
+            <!-- Sidebar -->
+            <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+                <x-frontend.sidebar />
+            </aside>
         </aside>
         <!--end::Sidebar-->
         <!--begin::App Main-->
-        <main class="app-main">
-            <!--begin::App Content Header-->
-            <div class="app-content-header">
-                <!--begin::Container-->
-                <div class="container-fluid">
-                    <!--begin::Row-->
-                    <div class="row">
-                        <div class="col-sm-6">
-                            <h3 class="mb-0">Simple Tables</h3>
-                        </div>
-                        <div class="col-sm-6">
-                            <ol class="breadcrumb float-sm-end">
-                                <li class="breadcrumb-item"><a href="#">Home</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Simple Tables</li>
-                            </ol>
-                        </div>
-                    </div>
-                    <!--end::Row-->
-                </div>
-                <!--end::Container-->
-            </div>
-            <!--end::App Content Header-->
-            <!--begin::App Content-->
-            <div class="app-content">
-                <!--begin::Container-->
-                <div class="container-fluid">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Simple Tables</h3>
-                        </div>
-                        <div class="card-body">
-                            <table id="myTable" class="table table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th>No</th>
-                                        <th>Nama</th>
-                                        <th>Email</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>John Doe</td>
-                                        <td>john.doe@example.com</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+        <main class="app-main pt-4">
+            <!-- Content -->
+            <div class="container-fluid">
+                <div class=" mt-4">
+                    <div class="container p-3">
+                        {{ $slot }}
                     </div>
                 </div>
-                <!--end::Container-->
             </div>
             <!--end::App Content-->
         </main>
@@ -150,11 +111,52 @@
 
     <!-- AdminLTE -->
     <script src="{{ asset('admin/dist/js/adminlte.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Init DataTables -->
     <script>
         $(document).ready(function() {
-            $('#myTable').DataTable();
+
+            let table = $('#myTable').DataTable();
+
+            // Handle delete
+            $('#myTable').on('click', '.btn-delete', function() {
+                let id = $(this).data('id');
+
+                Swal.fire({
+                    title: 'Yakin?',
+                    text: "Data akan dihapus permanen!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Hapus'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        $.ajax({
+                            url: '/user/' + id,
+                            type: 'POST',
+                            data: {
+                                _method: 'DELETE',
+                                _token: '{{ csrf_token() }}'
+                            },
+                            success: function(response) {
+
+                                Swal.fire('Berhasil!', response.message, 'success');
+
+                                // reload DataTable tanpa refresh halaman
+                                table.row($(this).parents('tr')).remove().draw();
+
+                            }.bind(this),
+
+                            error: function() {
+                                Swal.fire('Error!', 'Gagal menghapus data', 'error');
+                            }
+                        });
+
+                    }
+                });
+            });
+
         });
     </script>
     <!--end::OverlayScrollbars Configure-->

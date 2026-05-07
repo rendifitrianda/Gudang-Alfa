@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->enum('role', ['admin','staf_gudang','manager']);
+            $table->enum('role', ['admin','staff_gudang','manager']);
             $table->timestamps();
         });
 

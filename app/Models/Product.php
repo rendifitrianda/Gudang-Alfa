@@ -6,6 +6,8 @@ use App\Models\Stock;
 use App\Models\StockIn;
 use App\Models\Suplier;
 use App\Models\Category;
+use App\Models\Stockout;
+use App\Models\StockTransaction;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
@@ -31,6 +33,16 @@ class Product extends Model
     public function stockIn()
     {
         return $this->hasMany(StockIn::class);
+    }
+
+    public function stockTransactions()
+    {
+        return $this->hasMany(StockTransaction::class);
+    }
+
+    public function stockOut()
+    {
+        return $this->hasMany(Stockout::class);
     }
 
 }

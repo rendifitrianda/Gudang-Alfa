@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Stockout;
+use App\Models\StockTransaction;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -43,4 +45,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function stockOut()
+    {
+        return $this->hasMany(Stockout::class);
+    }
+    public function stockTransactions()
+    {
+        return $this->hasMany(StockTransaction::class);
+    }
+
 }
