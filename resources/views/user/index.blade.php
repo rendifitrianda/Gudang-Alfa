@@ -31,9 +31,9 @@
                                     <button class="btn btn-sm btn-primary">
                                         <li class="fa fa-eye"></li>
                                     </button>
-                                    <button class="btn btn-sm btn-warning">
-                                        <li class="fa fa-edit"></li>
-                                    </button>
+                                    <a href="{{ route('user', $user->id) }}" class="btn btn-sm btn-warning">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
                                     <button class="btn btn-sm btn-danger btn-delete" data-id="{{ $user->id }}">
                                         <i class="fa fa-trash"></i>
                                     </button>

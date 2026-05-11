@@ -9,4 +9,6 @@ Route::prefix('user')->controller(UserController::class)->group(function (){
    Route::get('create', 'create');
    Route::post('/', 'store');
    Route::delete('{id}', 'destroy');
+   Route::get('edit/{id}', 'edit')->name('user');
+   Route::put('update/{id}', 'update')->name('user.update');
 });

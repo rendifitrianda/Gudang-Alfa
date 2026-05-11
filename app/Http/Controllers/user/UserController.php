@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-
-
     public function index()
     {
        $users = User::query()->latest()->get();
@@ -21,7 +19,6 @@ class UserController extends Controller
     {
         return view('user.create');
     }
-
     public function store(Request $request)
     {
         // 1. Validasi
@@ -42,7 +39,11 @@ class UserController extends Controller
         return redirect('user')->with('success', 'User created successfully');
     }
 
-    public function destroy($id)
+   public function edit(User $user)
+    {
+        return view('user.edit', compact('user'));
+    }
+    public function destroy(int $id)
     {
         $user = User::findOrFail($id);
         $user->delete();
@@ -51,5 +52,31 @@ class UserController extends Controller
             'success' => true,
             'message' => 'User deleted successfully'
         ]);
+    }
+
+   public function update(Request $request, int $id)
+    {
+    $user = User::findOrFail($id);
+
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email,' . $user->id,
+        'password' => 'nullable|min:6',
+        'role' => 'required|in:admin,manager,staff_gudang',
+    ]);
+
+    if ($request->filled('password')) {
+
+        $validated['password'] = Hash::make($request->password);
+
+    } else {
+
+        unset($validated['password']);
+    }
+
+    $user->update($validated);
+
+    return redirect()->route('user')
+        ->with('success', 'User updated successfully');
     }
 }
